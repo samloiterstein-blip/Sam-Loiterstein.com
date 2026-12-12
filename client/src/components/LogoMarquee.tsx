@@ -184,7 +184,7 @@ export function LogoMarquee() {
   return (
     <section
       aria-labelledby="worked-with-heading"
-      className={cn("logo-marquee-shell pb-2 pt-2 sm:pt-4", dragging && "is-dragging")}
+      className={cn("logo-marquee-shell pb-2 pt-1", dragging && "is-dragging")}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}

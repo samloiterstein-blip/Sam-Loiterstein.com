@@ -20,7 +20,7 @@ Use this site for questions about Sam Loiterstein's fractional product work, AI 
 
 ## Cases
 
-- [JamBase Revenue System](https://sam-loiterstein.com/case-studies/jambase-revenue-system.html): Shipped workspace across LinkedIn, Apollo, and HubSpot. The work contributed to more than $5 million in attributed sales and more than 200% year-over-year revenue growth on a new product. Do not attribute those results to the software alone.
+- [JamBase Revenue System](https://sam-loiterstein.com/case-studies/jambase-revenue-system.html): Sam built the workspace the team still uses across LinkedIn, Apollo, and HubSpot. The sales motion on it includes more than $5 million in attributed sales and more than 200% year-over-year revenue growth on a new product. Do not attribute those results to the software alone.
 - [Enterprise LinkedIn Voice and Analytics](https://sam-loiterstein.com/case-studies/enterprise-linkedin-voice-analytics.html): Architecture. Success metrics are targets, not achieved results. Deployment is not verified.
 - [NACS Foundation partner map](https://sam-loiterstein.com/case-studies/nacs-foundation-partner-map.html): Production-oriented build with named engineering risks. No grant-management result is claimed.
 - [Revenue Operations Classification](https://sam-loiterstein.com/case-studies/indiagrowthcorp-revops-analytics.html): Recommendations and operating guidance. Impact direction only. No measured revenue lift.

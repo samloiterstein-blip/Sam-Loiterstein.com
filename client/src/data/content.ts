@@ -75,6 +75,7 @@ export const hero = {
   ],
   headline: "I help companies left behind by AI",
   headlineEmphasis: "get ahead",
+  booking: "Now booking fractional partners for 2027.",
   portraitSrc: "/images/hero-portrait.png",
   portraitAlt: "Sam Loiterstein",
 } as const;
@@ -336,8 +337,8 @@ export const background = {
   portraitAlt: "Sam Loiterstein standing by a waterfront railing",
   about: [
     "I first moved to DC four years ago to study finance and accounting, expecting to follow the usual investment banking or consulting path. After joining the student clubs and, frankly, struggling in the classes, I quickly realized I wanted to build something of my own instead. I co-founded Nexus Consulting and found that I loved listening to people describe the messy, everyday problems their organizations faced. I also learned that I'm drawn to work that gives a mission-driven community a useful tool they can actually put to work.",
-    "The part of a project where someone shows me how the work actually gets done, including the workarounds nobody thought to mention is where I thrive. Like a business therapist, its my job to diagnose where the process breaks, and provide technical and strategicsolutions your team can use. I'm especially drawn to wicked problems that impact broad communities.",
-    "That interest has taken me from building a student consulting firm to 200+ analysts in the US, Canada, and Europe to building an ever-growing on live music with Synth.",
+    "The part of a project where someone shows me how the work actually gets done, including the workarounds nobody thought to mention is where I thrive. Like a business therapist, it's my job to diagnose where the process breaks, and provide technical and strategic solutions your team can use. I'm especially drawn to wicked problems that impact broad communities.",
+    "That interest has taken me from building a student consulting firm to 200+ analysts in the US, Canada, and Europe to building an ever-growing product on live music with Synth.",
     'Currently I work on a series of deep machine learning projects at the U.S. Chamber of Commerce Foundation dedicated to "harnessing the power of business for the greater good of America".',
     "Outside of work, I love traveling, reading Buddhist philosophy, and jam bands.",
   ],
@@ -364,7 +365,7 @@ export const background = {
       logoLabel: "JB",
       logoSrc: "/logos/jambase.png",
       description:
-        "Built the JamBase revenue system across LinkedIn, Apollo, and HubSpot. The work contributed to more than $5 million in attributed sales and more than 200% year-over-year revenue growth on a new product.",
+        "I built the revenue system the team still uses across LinkedIn, Apollo, and HubSpot. The sales motion on it includes more than $5 million in attributed sales and more than 200% year-over-year growth on a new product.",
     },
     {
       period: "2025 to Present",
@@ -767,38 +768,11 @@ export const engagementsSection = {
 export const waysToWork = {
   eyebrow: "Engagements",
   title: "How we could work together",
-  description: "You own 100% of the work.",
+  description: "You own 100% of the work. A sprint can become a build, and a build can continue as a retainer.",
+  booking: "Now booking fractional partners for 2027.",
   modes: [
     {
       index: "01",
-      kicker: "Defined project",
-      title: "Custom product build",
-      bestWhen:
-        "Your business needs software that existing tools can't deliver, without the cost and commitment of hiring a product team or development studio.",
-      whatIDo:
-        "I take your business requirements from concept to working software, handling product strategy, design, development and deployment.",
-      outcomesLabel: "You get",
-      outcomes: ["Purpose-built software", "Direct execution", "Full ownership"],
-      cta: "Discuss a build",
-      intent: "custom",
-      tone: "build",
-    },
-    {
-      index: "02",
-      kicker: "Monthly retainer",
-      title: "Fractional operating partner",
-      bestWhen:
-        "Your company is growing faster than your team can execute, and leadership needs additional capacity without adding permanent headcount.",
-      whatIDo:
-        "I work directly with your CEO/President, CRO, or COO to own and execute critical initiatives across fundraising, go-to-market and operational efficiency.",
-      outcomesLabel: "Areas of expertise",
-      outcomes: ["Fundraising", "Go-to-market", "Operational efficiency"],
-      cta: "Start a retainer",
-      intent: "sales",
-      tone: "retainer",
-    },
-    {
-      index: "03",
       kicker: "Focused sprint",
       title: "Rapid prototyping",
       bestWhen:
@@ -810,6 +784,39 @@ export const waysToWork = {
       cta: "Scope a sprint",
       intent: "custom",
       tone: "sprint",
+    },
+    {
+      index: "02",
+      kicker: "Defined project",
+      title: "Custom product build",
+      bestWhen:
+        "Your business needs software that existing tools can't deliver, without the cost and commitment of hiring a product team or development studio.",
+      whatIDo:
+        "I take your business requirements from concept to working software, handling product strategy, design, development and deployment.",
+      outcomesLabel: "You get",
+      outcomes: [
+        "Purpose-built software",
+        "Direct execution",
+        "Full ownership",
+        "Option to stay on as your fractional partner",
+      ],
+      cta: "Discuss a build",
+      intent: "custom",
+      tone: "build",
+    },
+    {
+      index: "03",
+      kicker: "Monthly retainer",
+      title: "Fractional operating partner",
+      bestWhen:
+        "Your company is growing faster than your team can execute, and leadership needs additional capacity without adding permanent headcount.",
+      whatIDo:
+        "I work directly with your CEO/President, CRO, or COO to own and execute critical initiatives across fundraising, go-to-market and operational efficiency.",
+      outcomesLabel: "Areas of expertise",
+      outcomes: ["Fundraising", "Go-to-market", "Operational efficiency"],
+      cta: "Start a retainer",
+      intent: "sales",
+      tone: "retainer",
     },
   ],
 } as const;
@@ -938,6 +945,7 @@ export const workSystems: WorkSystem[] = [
       proofLabel: "Visit Synth",
       cardDescription:
         "I founded Synth to help live music fans discover shows, connect with other fans, and share their experiences.",
+      resultLine: "Still live at getsynth.app.",
       displayTags: ["Product", "Consumer", "Music", "Mobile"],
     },
     brand: {
@@ -963,7 +971,7 @@ export const workSystems: WorkSystem[] = [
     approach:
       "I built an integrated operating environment with AI-assisted signal classification and human review, connected to live HubSpot data.",
     outcome:
-      "The team uses one workspace for account research, outreach, CRM updates, and manager visibility. The work contributed to more than $5 million in attributed sales and more than 200% year-over-year revenue growth on a new product.",
+      "I built the workspace the team still uses for account research, outreach, CRM updates, and manager visibility. The sales motion on it includes more than $5 million in attributed sales and more than 200% year-over-year growth on a new product.",
     constraints: "Forecast visibility required live CRM sync, reviewer feedback on AI classifications, and brand-safe outbound assets.",
     stack: ["HubSpot", "Apollo", "LinkedIn", "TypeScript", "RevOps"],
     tags: ["RevOps", "HubSpot", "Apollo", "LinkedIn"],
@@ -999,7 +1007,9 @@ export const workSystems: WorkSystem[] = [
       proofLabel: "Read the case",
       displayTitle: "JamBase Revenue System",
       cardDescription:
-        "As an SDR at JamBase, I use AI to build GTM workflows that connect account signals, research, outreach, and CRM activity.",
+        "I built the workspace that connects account signals, research, outreach, and HubSpot.",
+      resultLine:
+        "Still in use at JamBase. The sales motion on it includes more than $5 million in attributed sales and more than 200% year-over-year growth on a new product.",
       statusLabel: "Shipped",
       displayTags: ["Revenue", "HubSpot", "Apollo", "LinkedIn"],
     },
@@ -1013,7 +1023,7 @@ export const workSystems: WorkSystem[] = [
       usage:
         "The team uses it to research accounts, run outreach, update CRM records, and see pipeline and forecast activity in one place.",
       result:
-        "The work contributed to more than $5 million in attributed sales and more than 200% year-over-year revenue growth on a new product. The software is one part of that sales motion.",
+        "I built the system the team still uses. The sales motion on it includes more than $5 million in attributed sales and more than 200% year-over-year growth on a new product. The system is one part of that motion.",
       status: "Shipped system",
     },
     drawerSections: [
@@ -1079,6 +1089,7 @@ export const workSystems: WorkSystem[] = [
       proofLabel: "Visit Nexus",
       cardDescription:
         "I co-founded and grew Nexus Consulting to 200+ analysts serving 20+ clients, building the training and delivery systems behind the team.",
+      resultLine: "Still operating.",
       displayTags: ["Consulting", "Operations", "Growth", "Training"],
     },
     brand: {
@@ -1515,6 +1526,7 @@ export const workSystems: WorkSystem[] = [
       displayTitle: "NACS Foundation partner map",
       cardDescription:
         "I built a system that ingests and normalizes messy partner data across file types, geocodes locations through an external API, and produces a searchable map and media kits.",
+      resultLine: "The public map is still live.",
       statusLabel: "Live map",
       displayTags: ["Partners", "Map", "Media kits"],
     },
@@ -1662,7 +1674,7 @@ const jambaseRole: WorkMenuItem = {
   category: "Company roles",
   title: "JamBase",
   description:
-    "As an SDR at JamBase, I built the revenue system across LinkedIn, Apollo, and HubSpot, contributing to more than $5 million in attributed sales and more than 200% year-over-year revenue growth on a new product.",
+    "I built the revenue system the team still uses across LinkedIn, Apollo, and HubSpot. The sales motion on it includes more than $5 million in attributed sales and more than 200% year-over-year growth on a new product.",
   href: "https://www.jambase.com",
   linkLabel: "Visit JamBase",
   external: true,
@@ -1821,6 +1833,8 @@ export const buildSection = {
       height: 483,
       headline: "Find the right accounts. Book more meetings. Keep your CRM clean and accurate.",
       body: "SDRBase is a custom sales development system that connects HubSpot, Apollo, and LinkedIn so reps can research accounts and run outbound while managers track pipeline and forecast from the same work.",
+      running:
+        "I built this system. The JamBase team still uses it. The sales motion on it includes more than $5 million in attributed sales and more than 200% year-over-year growth on a new product.",
       linkLabel: "See the JamBase build",
       linkHref: "/case-studies/jambase-revenue-system.html",
     },
@@ -1832,6 +1846,7 @@ export const buildSection = {
       height: 581,
       headline: "One project workspace for your firm and its clients.",
       body: "NexConnect is a custom project management system where sales hands off scoped work, teams plan and deliver it, clients follow progress, and finance handles invoicing + reporting.",
+      running: "Nexus is still operating, with 200+ analysts and 20+ clients.",
       linkLabel: "See the NexConnect build",
       linkHref: "https://nxsconsultants.com",
     },
@@ -1843,6 +1858,7 @@ export const buildSection = {
       height: 503,
       headline: "A map staff and the public can search.",
       body: "I built a system that ingests and normalizes messy partner data across file types, geocodes locations through an external API, and produces a searchable map and media kits.",
+      running: "The public map is still live.",
       linkLabel: "See the NACS build",
       linkHref: "/case-studies/nacs-foundation-partner-map.html",
     },
@@ -1871,7 +1887,7 @@ export const services: Service[] = [
     problem:
       "Your team has the CRM, prospecting tools, and account data. I connect the steps between finding an opportunity and acting on it, so reps know who to contact and leaders can see what is happening in the pipeline.",
     proof:
-      "At JamBase, I connected signals, research, outreach, and CRM activity across the existing stack. The work contributed to more than $5 million in attributed sales.",
+      "At JamBase, I built the system the team still uses to connect signals, research, outreach, and HubSpot. The sales motion on it includes more than $5 million in attributed sales.",
     caseLabel: "See the JamBase work",
     caseHref: "/case-studies/jambase-revenue-system.html",
     cta: "Talk about your revenue system",

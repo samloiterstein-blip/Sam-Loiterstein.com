@@ -70,6 +70,7 @@ function CaseCard({ system, visual = false }: { system: WorkSystem; visual?: boo
         <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-sage-800">{hp.statusLabel}</p>
         <h3 className="mt-1 font-display text-xl leading-snug text-ink-900">{title}</h3>
         <p className="mt-2 text-xs leading-snug text-ink-700">{hp.cardDescription}</p>
+        {hp.resultLine ? <p className="mt-2 text-xs font-medium leading-snug text-ink-900">{hp.resultLine}</p> : null}
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           <ProofLink system={system} proofType={hp.proofType} label={hp.proofLabel} prominent />
           {hp.secondaryProofType && hp.secondaryProofLabel ? (
@@ -141,7 +142,12 @@ export function SystemsSection() {
                 ) : (
                   <span className="font-medium text-ink-900">{systemDisplayTitle(system)}</span>
                 )}
-                <span className="text-xs leading-snug text-ink-600">{system.homepage.cardDescription}</span>
+                <span className="text-xs leading-snug text-ink-600">
+                  {system.homepage.cardDescription}
+                  {system.homepage.resultLine ? (
+                    <span className="mt-1 block font-medium text-ink-800">{system.homepage.resultLine}</span>
+                  ) : null}
+                </span>
               </li>
             );
           })}

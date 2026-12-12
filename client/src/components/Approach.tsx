@@ -39,6 +39,7 @@ export function Approach() {
       <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-ink-600 sm:text-lg">
         {waysToWork.description}
       </p>
+      <p className="mx-auto mt-3 max-w-2xl text-center text-sm font-medium text-sage-800">{waysToWork.booking}</p>
       <ol className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-3">
         {waysToWork.modes.map((mode) => {
           const tone = toneStyle[mode.tone];

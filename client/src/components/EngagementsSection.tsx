@@ -86,6 +86,7 @@ export function EngagementsSection() {
                 >
                   <h3 className="font-display text-2xl leading-snug text-ink-900">{item.headline}</h3>
                   {item.body ? <p className="mt-3 text-sm leading-relaxed text-ink-700">{item.body}</p> : null}
+                  {item.running ? <p className="mt-3 text-sm font-medium leading-relaxed text-ink-900">{item.running}</p> : null}
                   <p className="mt-3 text-sm leading-relaxed text-ink-700">
                     <span className="sr-only">See how this could work at your organization.</span>
                     <span aria-hidden="true">
