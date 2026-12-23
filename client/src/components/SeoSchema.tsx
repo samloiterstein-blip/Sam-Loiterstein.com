@@ -71,6 +71,8 @@ export function SeoSchema() {
           "Revenue operations",
           "GTM systems",
           "Nonprofit technology",
+          "Startup software",
+          "SMB AI workflows",
           "Custom internal tools",
         ],
         makesOffer: [

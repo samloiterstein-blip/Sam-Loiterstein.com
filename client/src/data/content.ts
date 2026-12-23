@@ -2052,6 +2052,10 @@ export const buyerPages = [
     label: "Custom software for growing organizations",
   },
   {
+    href: "/ai-for-startups-and-smbs.html",
+    label: "AI workflows for startups and SMBs",
+  },
+  {
     href: "/hubspot-crm-integrations.html",
     label: "Custom CRM and HubSpot integrations",
   },
@@ -2061,7 +2065,7 @@ export const buyerPages = [
   },
   {
     href: "/software-for-associations-and-nonprofits.html",
-    label: "Software for associations and nonprofits",
+    label: "AI workflow consultant for nonprofits",
   },
 ] as const;
 

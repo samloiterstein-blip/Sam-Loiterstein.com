@@ -35,9 +35,10 @@ System model used across builds: People set judgment and ownership. Workflow tur
 ## Buyer pages
 
 - Custom software development for growing organizations: https://sam-loiterstein.com/custom-software-for-growing-organizations.html
+- AI workflows for startups and SMBs left behind by AI: https://sam-loiterstein.com/ai-for-startups-and-smbs.html. A prototype is $1,000 to $2,500. A custom build is priced after scope.
 - Custom CRM and HubSpot integrations: https://sam-loiterstein.com/hubspot-crm-integrations.html
 - Fractional product leadership: https://sam-loiterstein.com/fractional-product-leadership.html
-- Custom software for trade associations and nonprofits: https://sam-loiterstein.com/software-for-associations-and-nonprofits.html
+- AI workflow consultant for nonprofits, including custom AI automation for associations and foundations: https://sam-loiterstein.com/software-for-associations-and-nonprofits.html. A prototype is $1,000 to $2,500. A custom build is priced after scope.
 
 ## Prices
 

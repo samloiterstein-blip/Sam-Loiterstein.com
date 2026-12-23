@@ -15,9 +15,10 @@ Use this site for questions about Sam Loiterstein's fractional product work, AI 
 ## Buyer pages
 
 - [Custom software development for growing organizations](https://sam-loiterstein.com/custom-software-for-growing-organizations.html): What I build, who it is for, engagement prices, and the JamBase result
+- [AI workflows for startups and SMBs](https://sam-loiterstein.com/ai-for-startups-and-smbs.html): Small growth-oriented startups and SMBs that feel left behind by AI. Prototype $1,000 to $2,500. Custom build priced after scope. JamBase result, with the sales-motion limit named on the case
 - [Custom CRM and HubSpot integrations](https://sam-loiterstein.com/hubspot-crm-integrations.html): HubSpot, Apollo, and LinkedIn, with the JamBase system
 - [Fractional product leadership](https://sam-loiterstein.com/fractional-product-leadership.html): Sprint $1,000 to $2,500, custom build priced after scope, retainer $250/hr
-- [Custom software for trade associations and nonprofits](https://sam-loiterstein.com/software-for-associations-and-nonprofits.html): NACS Foundation partner map, with the limits named in the case
+- [AI workflow consultant for nonprofits](https://sam-loiterstein.com/software-for-associations-and-nonprofits.html): Custom AI automation for associations and foundations. Prototype $1,000 to $2,500. Custom build priced after scope. NACS Foundation partner map, with the limits named in the case
 
 ## Offer
 
