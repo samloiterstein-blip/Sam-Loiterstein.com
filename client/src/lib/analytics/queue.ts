@@ -1,5 +1,15 @@
+export type AnalyticsEventType =
+  | "pageview"
+  | "section_view"
+  | "scroll_depth"
+  | "click"
+  | "section_engagement"
+  | "page_engagement"
+  | "chat"
+  | "conversion";
+
 type QueuedEvent = {
-  type: "pageview" | "section_view" | "scroll_depth" | "click";
+  type: AnalyticsEventType;
   ts: string;
   path: string;
   props?: Record<string, unknown>;
@@ -26,6 +36,9 @@ type SessionInfo = {
   screenW: number;
   hasReplay: boolean;
   sourceSlug?: string | null;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
 };
 
 export class AnalyticsQueue {
@@ -51,7 +64,7 @@ export class AnalyticsQueue {
     this.events.push({
       type: event.type,
       ts: new Date().toISOString(),
-      path: event.path || window.location.pathname + window.location.hash || "/",
+      path: event.path || currentAnalyticsPath(),
       props: event.props,
     });
     this.scheduleFlush();
@@ -60,7 +73,7 @@ export class AnalyticsQueue {
   pushClick(click: Omit<QueuedClick, "ts" | "path" | "vw" | "vh"> & { path?: string }) {
     this.clicks.push({
       ts: new Date().toISOString(),
-      path: click.path || window.location.pathname + window.location.hash || "/",
+      path: click.path || currentAnalyticsPath(),
       target: click.target,
       xPct: click.xPct,
       yPct: click.yPct,
@@ -111,4 +124,8 @@ export class AnalyticsQueue {
       this.flushing = false;
     }
   }
+}
+
+export function currentAnalyticsPath(): string {
+  return window.location.pathname + window.location.hash || "/";
 }

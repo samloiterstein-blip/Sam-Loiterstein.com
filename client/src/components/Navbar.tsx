@@ -98,6 +98,7 @@ export function Navbar() {
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
+              data-analytics={open ? "nav-mobile:close" : "nav-mobile:open"}
               onClick={() => setOpen((v) => !v)}
               className="grid h-9 w-9 place-items-center rounded-full border border-ink-200 text-ink-800 md:hidden"
             >

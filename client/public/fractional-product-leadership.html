@@ -30,7 +30,7 @@
   </head>
   <body>
     <main class="wrap">
-      <a class="back" href="/">Back</a>
+      <a class="back" href="/" data-analytics="nav:back">Back</a>
       <h1>Fractional product leadership</h1>
       <div class="meta">Sam Loiterstein. Washington, DC. Now booking fractional partners for 2027.</div>
 
@@ -67,11 +67,12 @@
         <h2>Start</h2>
         <p>Send the problem through the contact form, or book a 30-minute conversation.</p>
         <div class="actions">
-          <a class="btn" href="/?intent=custom#contact">Discuss a project</a>
-          <a class="btn secondary" href="https://calendar.app.google/zYpffCwddXWP1rxPA">Book a 30-minute conversation</a>
-          <a class="btn secondary" href="/#approach">See the engagement cards</a>
+          <a class="btn" href="/?intent=custom#contact" data-analytics="cta:contact">Discuss a project</a>
+          <a class="btn secondary" href="https://calendar.app.google/zYpffCwddXWP1rxPA" data-analytics="cta:booking">Book a 30-minute conversation</a>
+          <a class="btn secondary" href="/#approach" data-analytics="nav:back">See the engagement cards</a>
         </div>
       </section>
     </main>
+      <script src="/analytics.js" defer></script>
   </body>
 </html>

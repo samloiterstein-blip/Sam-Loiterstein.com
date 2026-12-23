@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { media, site, substack, writingSection, type MediaItem } from "@/data/content";
+import { analyticsSlug } from "@/lib/analytics/slug";
 import { CubeTurn } from "./RotatingWork";
 
 export type SubstackPost = {
@@ -183,7 +184,7 @@ function FeaturedWriting({ post }: { post: SubstackPost }) {
       href={post.link}
       target="_blank"
       rel="noopener noreferrer"
-      data-analytics="press:post"
+      data-analytics={`writing:${analyticsSlug(post.link || post.title)}`}
       className="group grid overflow-hidden rounded-2xl border border-ink-100 bg-white sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]"
     >
       <div className="relative min-h-52 min-w-0 overflow-hidden bg-sage-100 sm:h-full">
@@ -216,7 +217,7 @@ function WritingCard({ post, inert = false }: { post: SubstackPost; inert?: bool
   const className = "group flex h-full flex-col rounded-2xl border border-ink-100 bg-white p-5";
   if (inert) return <div className={className}>{body}</div>;
   return (
-    <a href={post.link} target="_blank" rel="noopener noreferrer" data-analytics="press:post" className={className}>
+    <a href={post.link} target="_blank" rel="noopener noreferrer" data-analytics={`writing:${analyticsSlug(post.link || post.title)}`} className={className}>
       {body}
     </a>
   );
@@ -239,7 +240,7 @@ function PressCard({ item, featured = false, inert = false }: { item: MediaItem;
     : "group flex h-full flex-col rounded-2xl border border-ink-100 bg-white p-5";
   if (inert || !item.href) return <div className={className}>{body}</div>;
   return (
-    <a href={item.href} target="_blank" rel="noopener noreferrer" data-analytics="press:coverage" className={className}>
+    <a href={item.href} target="_blank" rel="noopener noreferrer" data-analytics={`press:${analyticsSlug(`${item.outlet}-${item.title}`)}`} className={className}>
       {body}
     </a>
   );
@@ -262,7 +263,7 @@ function AudioCard({ item, inert = false }: { item: MediaItem; inert?: boolean }
   const className = "group flex h-full flex-col rounded-2xl border border-dashed border-sage-300 bg-white p-5";
   if (inert || !item.href) return <div className={className}>{body}</div>;
   return (
-    <a href={item.href} target="_blank" rel="noopener noreferrer" data-analytics="press:audio" className={className}>
+    <a href={item.href} target="_blank" rel="noopener noreferrer" data-analytics={`press:${analyticsSlug(`${item.outlet}-${item.title}`)}`} className={className}>
       {body}
     </a>
   );

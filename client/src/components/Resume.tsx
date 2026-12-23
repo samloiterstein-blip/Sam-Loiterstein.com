@@ -4,6 +4,7 @@ import { AudioLines, ChevronDown, ChevronUp, Gauge, Map, Music2, Server, Workflo
 import { Section } from "./ui/Section";
 import { background, workMenuGroups, type CredentialEntry, type TimelineEntry, type WorkMenuItem } from "@/data/content";
 import { cn } from "@/lib/cn";
+import { analyticsSlug } from "@/lib/analytics/slug";
 
 const backgroundTabs = [
   { id: "experience", label: "Work Experience" },
@@ -51,6 +52,7 @@ export function Background() {
           type="button"
           aria-expanded={open}
           aria-controls="background-panel experience"
+          data-analytics={open ? "background:collapse" : "background:expand"}
           onClick={() => setOpen((value) => !value)}
           className="absolute right-4 top-3.5 grid h-8 w-8 place-items-center rounded-full text-ink-500 hover:bg-cream hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
         >
@@ -68,6 +70,7 @@ export function Background() {
                   id={`background-tab-${item.id}`}
                   aria-selected={selected}
                   aria-controls="background-panel"
+                  data-analytics={`background:tab-${item.id}`}
                   onClick={() => {
                     setTab(item.id);
                     setOpen(true);
@@ -154,6 +157,7 @@ function WorkList({ items, useIcons = false }: { items: readonly WorkMenuItem[];
           href={item.href}
           linkLabel={item.linkLabel}
           external={item.external}
+          analytics={`work:${item.slug}`}
         />
       ))}
     </ul>
@@ -169,6 +173,7 @@ function RecordCard({
   href,
   linkLabel,
   external,
+  analytics,
 }: {
   title: string;
   description?: string;
@@ -178,6 +183,7 @@ function RecordCard({
   href?: string;
   linkLabel?: string;
   external?: boolean;
+  analytics?: string;
 }) {
   return (
     <li className="flex flex-col rounded-xl border border-ink-100 bg-white p-3.5 shadow-soft">
@@ -198,6 +204,7 @@ function RecordCard({
       {href && linkLabel ? (
         <a
           href={href}
+          data-analytics={analytics || `work:${analyticsSlug(title)}`}
           {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
           className="mt-2.5 text-xs font-medium text-sage-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
         >

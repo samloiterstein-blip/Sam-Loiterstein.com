@@ -58,6 +58,7 @@ export function EngagementsSection() {
             <button
               type="button"
               aria-label="Previous build"
+              data-analytics="offer:previous"
               onClick={() => showSlide(slideIndex - 1)}
               className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ink-100 bg-white/90 text-ink-900 shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
             >
@@ -66,6 +67,7 @@ export function EngagementsSection() {
             <button
               type="button"
               aria-label="Next build"
+              data-analytics="offer:next"
               onClick={() => showSlide(slideIndex + 1)}
               className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ink-100 bg-white/90 text-ink-900 shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
             >
@@ -105,6 +107,11 @@ export function EngagementsSection() {
                   </p>
                   <a
                     href={item.linkHref}
+                    data-analytics={
+                      item.linkHref.includes("/case-studies/")
+                        ? `case:${item.linkHref.replace(/^\/case-studies\//, "").replace(/\.html$/, "")}`
+                        : "work:nexconnect"
+                    }
                     {...(item.linkHref.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                     tabIndex={selected ? undefined : -1}
                     className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-sage-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
@@ -126,6 +133,7 @@ export function EngagementsSection() {
                   role="tab"
                   aria-selected={selected}
                   aria-label={item.headline}
+                  data-analytics={`offer:slide-${index + 1}`}
                   onClick={() => showSlide(index)}
                   className={cn(
                     "h-2 rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400",

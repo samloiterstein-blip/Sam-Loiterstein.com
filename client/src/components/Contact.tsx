@@ -8,6 +8,7 @@ import { Section } from "./ui/Section";
 import { contact, site, substack } from "@/data/content";
 import { cn } from "@/lib/cn";
 import { CONTACT_INTENT_EVENT, readContactIntent } from "@/lib/contactIntent";
+import { trackEvent } from "@/lib/analytics";
 
 const v = contact.form.validation;
 
@@ -91,6 +92,7 @@ export function Contact() {
       }
 
       setStatus({ kind: "success" });
+      trackEvent("conversion", { kind: "contact_submit" });
       reset();
     } catch (err) {
       setStatus({
@@ -172,6 +174,7 @@ export function Contact() {
               target="_blank"
               rel="noreferrer"
               data-analytics="contact:booking"
+              onClick={() => trackEvent("conversion", { kind: "booking" })}
               className="mt-3 inline-flex text-sm font-medium text-sage-800 underline-offset-4 hover:underline"
             >
               {contact.bookingLabel}
@@ -328,6 +331,7 @@ function SuccessCard({ onReset }: { onReset: () => void }) {
           target="_blank"
           rel="noreferrer"
           data-analytics="contact:booking-success"
+          onClick={() => trackEvent("conversion", { kind: "booking" })}
           className="mt-3 inline-flex text-sm font-medium text-sage-800 underline-offset-4 hover:underline"
         >
           {contact.bookingLabel}
@@ -335,6 +339,7 @@ function SuccessCard({ onReset }: { onReset: () => void }) {
       </div>
       <button
         type="button"
+        data-analytics="contact:send-another"
         onClick={onReset}
         className="mt-2 text-sm font-medium text-sage-800 underline-offset-4 hover:underline"
       >

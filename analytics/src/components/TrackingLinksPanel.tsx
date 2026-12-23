@@ -274,7 +274,7 @@ export function TrackingLinksPanel({ stats }: { stats: SourceStat[] }) {
       {stats.length > 0 && (
         <section className="border border-ink-200/70 bg-white/70 p-5">
           <h3 className="text-sm font-medium text-ink-900">Sessions by source</h3>
-          <p className="mt-1 text-xs text-ink-500">For the date range selected on Overview.</p>
+          <p className="mt-1 text-xs text-ink-500">For the selected date range.</p>
           <ul className="mt-4 space-y-2">
             {stats.map((item) => (
               <li

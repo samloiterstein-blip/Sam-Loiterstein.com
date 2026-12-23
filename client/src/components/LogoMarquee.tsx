@@ -37,6 +37,7 @@ function LogoMark({ logo, duplicate = false }: { logo: WorkedWithLogo; duplicate
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${logo.name} (opens in a new tab)`}
+        data-analytics={`logo:${logo.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
         tabIndex={duplicate ? -1 : undefined}
         className={cn(className, "logo-mark-link")}
       >

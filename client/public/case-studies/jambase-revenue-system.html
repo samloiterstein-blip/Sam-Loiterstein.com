@@ -32,7 +32,7 @@
   </head>
   <body>
     <main class="wrap">
-      <a class="back" href="/#background">Back</a>
+      <a class="back" href="/#background" data-analytics="nav:back">Back</a>
       <h1>JamBase Revenue System</h1>
       <div class="meta">2026. Shipped operating system for JamBase sales and revenue operations.</div>
       <p class="status">Shipped system</p>
@@ -105,16 +105,17 @@
       <section class="card">
         <h2>Related</h2>
         <div class="related">
-          <a href="/case-studies/indiagrowthcorp-revops-analytics.html">Revenue operations classification</a>
-          <a href="/case-studies/enterprise-linkedin-voice-analytics.html">LinkedIn voice architecture</a>
-          <a href="/#offer">The offer</a>
-          <a href="/?intent=revenue#contact">Discuss your sales system</a>
+          <a href="/case-studies/indiagrowthcorp-revops-analytics.html" data-analytics="case:indiagrowthcorp-revops-analytics">Revenue operations classification</a>
+          <a href="/case-studies/enterprise-linkedin-voice-analytics.html" data-analytics="case:enterprise-linkedin-voice-analytics">LinkedIn voice architecture</a>
+          <a href="/#offer" data-analytics="nav:back">The offer</a>
+          <a href="/?intent=revenue#contact" data-analytics="cta:contact">Discuss your sales system</a>
         </div>
       </section>
 
       <div class="actions">
-        <a class="btn" href="https://data.jambase.com" target="_blank" rel="noreferrer">Open JamBase Data</a>
+        <a class="btn" href="https://data.jambase.com" target="_blank" rel="noreferrer" data-analytics="outbound:data-jambase-com">Open JamBase Data</a>
       </div>
     </main>
+      <script src="/analytics.js" defer></script>
   </body>
 </html>

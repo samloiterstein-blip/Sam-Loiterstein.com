@@ -6,6 +6,7 @@ import type {
   CollectSession,
   ReplayPayload,
 } from "./analyticsTypes.js";
+import { classifyChannel } from "./analyticsChannel.js";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -15,6 +16,10 @@ const EVENT_TYPES = new Set([
   "section_view",
   "scroll_depth",
   "click",
+  "section_engagement",
+  "page_engagement",
+  "chat",
+  "conversion",
 ]);
 
 const MAX_EVENTS = 100;
@@ -28,15 +33,11 @@ let client: SupabaseClient | null = null;
 let lastKey = "";
 
 export function getAnalyticsSupabase(): SupabaseClient | null {
-  const url =
-    process.env.ANALYTICS_SUPABASE_URL?.trim() ||
-    process.env.SUPABASE_URL?.trim();
+  const url = process.env.ANALYTICS_SUPABASE_URL?.trim();
   const key =
     process.env.ANALYTICS_SUPABASE_SECRET_KEY?.trim() ||
     process.env.ANALYTICS_SUPABASE_SERVICE_ROLE_KEY?.trim() ||
     process.env.ANALYTICS_SUPABASE_PUBLISHABLE_KEY?.trim() ||
-    process.env.SUPABASE_SECRET_KEY?.trim() ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
     null;
 
   if (!url || !key) return null;
@@ -107,12 +108,22 @@ function parseSession(raw: unknown): CollectSession | null {
   const rawSource = asTrimmed(s.sourceSlug, 64)?.toLowerCase() || null;
   const sourceSlug =
     rawSource && SOURCE_SLUG_RE.test(rawSource) ? rawSource : null;
+  const referrer = asTrimmed(s.referrer, MAX_STRING);
+  const utmSource = asTrimmed(s.utmSource, 120);
+  const utmMedium = asTrimmed(s.utmMedium, 80);
+  const utmCampaign = asTrimmed(s.utmCampaign, 120);
+  const classified = classifyChannel({
+    referrer,
+    sourceSlug,
+    utmSource,
+    utmMedium,
+  });
 
   return {
     id,
     visitorId,
     startedAt,
-    referrer: asTrimmed(s.referrer, MAX_STRING),
+    referrer,
     landingPath,
     uaDevice: asTrimmed(s.uaDevice, 80),
     uaBrowser: asTrimmed(s.uaBrowser, 80),
@@ -125,6 +136,11 @@ function parseSession(raw: unknown): CollectSession | null {
     region: asTrimmed(s.region, 80),
     city: asTrimmed(s.city, 120),
     sourceSlug,
+    utmSource,
+    utmMedium,
+    utmCampaign,
+    channel: classified.channel,
+    channelSource: classified.source,
   };
 }
 
@@ -240,6 +256,11 @@ export async function ingestCollect(
     p_region: geo?.region || session.region || null,
     p_city: geo?.city || session.city || null,
     p_source_slug: session.sourceSlug || null,
+    p_utm_source: session.utmSource || null,
+    p_utm_medium: session.utmMedium || null,
+    p_utm_campaign: session.utmCampaign || null,
+    p_channel: session.channel || null,
+    p_channel_source: session.channelSource || null,
   });
   if (sessionError) return { ok: false, error: sessionError.message };
 
@@ -270,6 +291,22 @@ export async function ingestCollect(
     if (error) return { ok: false, error: error.message };
   }
 
+  return { ok: true };
+}
+
+export async function ingestCrawlerHit(input: {
+  bot: string;
+  path: string;
+  ua?: string | null;
+}): Promise<{ ok: true } | { ok: false; error: string }> {
+  const sb = getAnalyticsSupabase();
+  if (!sb) return { ok: false, error: "Analytics store not configured" };
+  const { error } = await sb.rpc("analytics_insert_crawler_hit", {
+    p_bot: input.bot,
+    p_path: input.path,
+    p_ua: input.ua || null,
+  });
+  if (error) return { ok: false, error: error.message };
   return { ok: true };
 }
 

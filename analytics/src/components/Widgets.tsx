@@ -9,6 +9,52 @@ export function Stat({ label, value }: { label: string; value: string | number }
   );
 }
 
+export function DataTable({
+  title,
+  columns,
+  rows,
+  empty = "No data yet",
+}: {
+  title: string;
+  columns: string[];
+  rows: Array<Array<string | number>>;
+  empty?: string;
+}) {
+  return (
+    <section className="border border-ink-200/70 bg-white/70 p-5">
+      <h3 className="text-sm font-medium text-ink-900">{title}</h3>
+      {rows.length === 0 ? (
+        <p className="mt-4 text-sm text-ink-500">{empty}</p>
+      ) : (
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-ink-100 text-xs uppercase tracking-[0.12em] text-ink-500">
+                {columns.map((column) => (
+                  <th key={column} className="py-2 pr-4 font-medium">
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <tr key={index} className="border-b border-ink-50">
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex} className="py-2 pr-4 text-ink-700">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function RankedList({
   title,
   items,

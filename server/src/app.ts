@@ -10,6 +10,8 @@ import substackRouter from "./routes/substack.js";
 import musicRouter from "./routes/music.js";
 import genreFeedRouter from "./routes/genreFeed.js";
 import analyticsRouter from "./routes/analytics.js";
+import { detectCrawler, shouldLogCrawlerPath } from "./lib/analyticsChannel.js";
+import { ingestCrawlerHit } from "./lib/analyticsIngest.js";
 
 const app = express();
 const isProd = process.env.NODE_ENV === "production";
@@ -61,6 +63,15 @@ const analyticsLimiter = rateLimit({
 });
 
 app.use("/api/analytics", analyticsLimiter, analyticsRouter);
+
+app.use((req, _res, next) => {
+  const ua = typeof req.headers["user-agent"] === "string" ? req.headers["user-agent"] : "";
+  const bot = detectCrawler(ua);
+  if (bot && shouldLogCrawlerPath(req.path)) {
+    void ingestCrawlerHit({ bot, path: req.path, ua });
+  }
+  next();
+});
 app.use("/api", apiLimiter);
 
 app.get("/api/health", (_req, res) => {

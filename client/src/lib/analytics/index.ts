@@ -5,18 +5,26 @@ import {
   parseUa,
   touchSession,
 } from "./ids";
-import { AnalyticsQueue } from "./queue";
+import { AnalyticsQueue, type AnalyticsEventType } from "./queue";
 import { captureSourceFromUrl } from "./source";
 
 declare global {
   interface Window {
     __slAnalyticsStarted?: boolean;
+    __slAnalyticsQueue?: AnalyticsQueue;
   }
 }
 
 function envFlag(value: string | undefined, fallback: boolean): boolean {
   if (value == null || value === "") return fallback;
   return value === "1" || value.toLowerCase() === "true";
+}
+
+export function trackEvent(
+  type: AnalyticsEventType,
+  props?: Record<string, unknown>
+) {
+  window.__slAnalyticsQueue?.pushEvent({ type, props });
 }
 
 export function initAnalytics(): () => void {
@@ -33,21 +41,27 @@ export function initAnalytics(): () => void {
   const visitorId = getOrCreateVisitorId();
   const sessionMeta = getOrCreateSession();
   const ua = parseUa();
-  const sourceSlug = captureSourceFromUrl();
+  const landingPath =
+    window.location.pathname + window.location.search + window.location.hash || "/";
+  const attribution = captureSourceFromUrl();
 
   const queue = new AnalyticsQueue({
     id: sessionMeta.id,
     visitorId,
     startedAt: sessionMeta.startedAt,
     referrer: document.referrer || null,
-    landingPath: window.location.pathname + window.location.hash || "/",
+    landingPath,
     uaDevice: ua.device,
     uaBrowser: ua.browser,
     screenW: window.screen?.width || window.innerWidth,
     hasReplay: false,
-    sourceSlug,
+    sourceSlug: attribution.sourceSlug,
+    utmSource: attribution.utmSource,
+    utmMedium: attribution.utmMedium,
+    utmCampaign: attribution.utmCampaign,
   });
 
+  window.__slAnalyticsQueue = queue;
   const detachCollectors = attachCollectors(queue);
 
   const onActivity = () => touchSession(sessionMeta);
@@ -69,5 +83,6 @@ export function initAnalytics(): () => void {
     window.removeEventListener("pagehide", onHide);
     void queue.flush(true);
     window.__slAnalyticsStarted = false;
+    window.__slAnalyticsQueue = undefined;
   };
 }

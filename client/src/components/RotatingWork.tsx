@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import type { WorkMenuItem } from "@/data/content";
+import { analyticsSlug } from "@/lib/analytics/slug";
 
 const FIRST_TURN_MS = 6000;
 const HOLD_AFTER_MS = 6000;
@@ -38,6 +39,7 @@ function WorkFace({ item, hidden = false }: { item: WorkMenuItem; hidden?: boole
       ) : (
         <a
           href={item.href}
+          data-analytics={`work:${item.slug || analyticsSlug(item.title)}`}
           {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
           className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-sage-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400"
         >

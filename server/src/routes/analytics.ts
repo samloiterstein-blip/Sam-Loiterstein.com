@@ -1,11 +1,13 @@
 import { Router } from "express";
 import {
   ingestCollect,
+  ingestCrawlerHit,
   ingestReplay,
   isAllowedAnalyticsOrigin,
   parseCollectPayload,
   parseReplayPayload,
 } from "../lib/analyticsIngest.js";
+import { detectCrawler, shouldLogCrawlerPath } from "../lib/analyticsChannel.js";
 
 const router = Router();
 
@@ -47,6 +49,26 @@ router.post("/collect", checkOrigin, async (req, res) => {
     return;
   }
 
+  res.status(204).end();
+});
+
+router.post("/crawler", async (req, res) => {
+  const ua =
+    (typeof req.body?.ua === "string" && req.body.ua) ||
+    headerString(req.headers["user-agent"]) ||
+    "";
+  const path = typeof req.body?.path === "string" ? req.body.path : "/";
+  const bot = detectCrawler(ua);
+  if (!bot || !shouldLogCrawlerPath(path)) {
+    res.status(204).end();
+    return;
+  }
+  const result = await ingestCrawlerHit({ bot, path, ua });
+  if (!result.ok) {
+    const status = result.error.includes("not configured") ? 503 : 500;
+    res.status(status).json({ ok: false, error: result.error });
+    return;
+  }
   res.status(204).end();
 });
 

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 type ChatMessage = { role: "user" | "assistant"; text: string };
 type ChatSession = { id: string; messages: ChatMessage[] };
@@ -68,6 +69,7 @@ export function SiteChat() {
     setSession(withQuestion);
     writeSession(withQuestion);
     setPending(true);
+    trackEvent("chat", { action: "ask" });
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -79,6 +81,7 @@ export function SiteChat() {
         data.ok && data.answer
           ? data.answer
           : data.error || "Sam-bot could not answer. Reach out to Sam directly.";
+      trackEvent("chat", { action: data.ok && data.answer ? "answer" : "error" });
       const next = {
         id: session.id,
         messages: [...withQuestion.messages, { role: "assistant" as const, text }],
@@ -86,6 +89,7 @@ export function SiteChat() {
       setSession(next);
       writeSession(next);
     } catch {
+      trackEvent("chat", { action: "error" });
       const next = {
         id: session.id,
         messages: [
@@ -121,7 +125,11 @@ export function SiteChat() {
             <button
               type="button"
               className="text-sm text-ink-600 underline-offset-4 hover:underline"
-              onClick={() => setOpen(false)}
+              data-analytics="chat:close"
+              onClick={() => {
+                trackEvent("chat", { action: "close" });
+                setOpen(false);
+              }}
             >
               Close
             </button>
@@ -162,12 +170,18 @@ export function SiteChat() {
             <button
               type="submit"
               disabled={pending}
+              data-analytics="chat:ask"
               className="rounded-full bg-sage-700 px-3 py-2 text-sm font-medium text-cream disabled:opacity-60"
             >
               {pending ? "Asking" : "Ask"}
             </button>
           </form>
-          <a href="/#contact" className="mt-3 inline-flex text-sm font-medium text-sage-800 underline-offset-4 hover:underline">
+          <a
+            href="/#contact"
+            data-analytics="chat:contact"
+            onClick={() => trackEvent("chat", { action: "contact" })}
+            className="mt-3 inline-flex text-sm font-medium text-sage-800 underline-offset-4 hover:underline"
+          >
             Reach out to Sam Directly
           </a>
         </section>
@@ -175,7 +189,10 @@ export function SiteChat() {
       <button
         type="button"
         data-analytics="chat:open"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          trackEvent("chat", { action: "open" });
+          setOpen(true);
+        }}
         className="inline-flex items-center gap-2 rounded-full bg-sage-800 py-1.5 pl-1.5 pr-4 text-sm font-medium text-cream shadow-soft"
       >
         <img

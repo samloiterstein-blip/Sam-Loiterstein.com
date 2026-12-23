@@ -1,19 +1,16 @@
 import type { AnalyticsQueue } from "./queue";
 
-const SECTION_IDS = [
+export const SECTION_IDS = [
   "top",
-  "approach",
-  "work",
-  "writing",
-  "media",
   "background",
-  "engagements",
+  "practice-bridge",
+  "offer",
+  "approach",
+  "press",
   "contact",
-];
+] as const;
 
-function currentPath(): string {
-  return window.location.pathname + window.location.hash || "/";
-}
+const SCROLL_MARKS = [25, 50, 75, 100];
 
 function resolveClickTarget(el: Element | null): string | null {
   let node: Element | null = el;
@@ -45,25 +42,68 @@ function resolveClickTarget(el: Element | null): string | null {
   return null;
 }
 
+function scrollPercent(): number {
+  const doc = document.documentElement;
+  const height = Math.max(doc.scrollHeight - window.innerHeight, 1);
+  return Math.min(100, Math.max(0, Math.round((window.scrollY / height) * 100)));
+}
+
 export function attachCollectors(queue: AnalyticsQueue): () => void {
   const seenSections = new Set<string>();
+  const seenScroll = new Set<number>();
+  const sectionEntered = new Map<string, number>();
+  let pageVisibleSince = document.visibilityState === "visible" ? Date.now() : 0;
+  let pageEngagedMs = 0;
 
-  queue.pushEvent({ type: "pageview", path: currentPath() });
+  queue.pushEvent({ type: "pageview" });
+
+  const flushSectionTime = (id: string) => {
+    const started = sectionEntered.get(id);
+    if (started == null) return;
+    const ms = Date.now() - started;
+    sectionEntered.delete(id);
+    if (ms >= 500) {
+      queue.pushEvent({
+        type: "section_engagement",
+        props: { section: id, ms },
+      });
+    }
+  };
+
+  const flushPageTime = () => {
+    if (pageVisibleSince) {
+      pageEngagedMs += Date.now() - pageVisibleSince;
+      pageVisibleSince = 0;
+    }
+    if (pageEngagedMs >= 500) {
+      queue.pushEvent({
+        type: "page_engagement",
+        props: { ms: pageEngagedMs },
+      });
+      pageEngagedMs = 0;
+    }
+  };
 
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
         const id = entry.target.id;
-        if (!id || seenSections.has(id)) continue;
-        seenSections.add(id);
-        queue.pushEvent({
-          type: "section_view",
-          props: { section: id },
-        });
+        if (!id) continue;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          if (!seenSections.has(id)) {
+            seenSections.add(id);
+            queue.pushEvent({
+              type: "section_view",
+              props: { section: id },
+            });
+          }
+          if (!sectionEntered.has(id)) sectionEntered.set(id, Date.now());
+        } else {
+          flushSectionTime(id);
+        }
       }
     },
-    { threshold: 0.35 }
+    { threshold: [0, 0.35, 0.6] }
   );
 
   for (const id of SECTION_IDS) {
@@ -94,10 +134,47 @@ export function attachCollectors(queue: AnalyticsQueue): () => void {
     }
   };
 
+  const onScroll = () => {
+    const depth = scrollPercent();
+    for (const mark of SCROLL_MARKS) {
+      if (depth >= mark && !seenScroll.has(mark)) {
+        seenScroll.add(mark);
+        queue.pushEvent({
+          type: "scroll_depth",
+          props: { depth: mark },
+        });
+      }
+    }
+  };
+
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") {
+      for (const id of [...sectionEntered.keys()]) flushSectionTime(id);
+      flushPageTime();
+      void queue.flush(true);
+    } else if (!pageVisibleSince) {
+      pageVisibleSince = Date.now();
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const visible = rect.top < window.innerHeight * 0.65 && rect.bottom > window.innerHeight * 0.35;
+        if (visible && !sectionEntered.has(id)) sectionEntered.set(id, Date.now());
+      }
+    }
+  };
+
   document.addEventListener("click", onClick, true);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("visibilitychange", onVisibility);
+  onScroll();
 
   return () => {
     observer.disconnect();
     document.removeEventListener("click", onClick, true);
+    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("visibilitychange", onVisibility);
+    for (const id of [...sectionEntered.keys()]) flushSectionTime(id);
+    flushPageTime();
   };
 }

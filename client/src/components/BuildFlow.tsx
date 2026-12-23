@@ -37,6 +37,7 @@ function PhaseButton({
   return (
     <button
       type="button"
+      data-analytics={`approach:phase-${phase.id}`}
       aria-pressed={active}
       aria-describedby={active ? "build-phase-detail" : undefined}
       onMouseEnter={() => onSelect(phase.id)}

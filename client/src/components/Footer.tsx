@@ -12,7 +12,7 @@ export function Footer() {
           </p>
           <p className="mt-3 flex flex-col gap-1 text-sm text-ink-600">
             {buyerPages.map((page) => (
-              <a key={page.href} href={page.href} className="link-underline">
+              <a key={page.href} href={page.href} data-analytics={`footer:${page.href.replace(/^\//, "").replace(/\.html$/, "")}`} className="link-underline">
                 {page.label}
               </a>
             ))}
@@ -26,6 +26,7 @@ export function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="nofollow noreferrer"
+                  data-analytics={`footer:${link.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                   className="link-underline"
                 >
                   {link.label}
@@ -40,14 +41,15 @@ export function Footer() {
             href={site.socials.linkedin}
             target="_blank"
             rel="noreferrer"
+            data-analytics="footer:linkedin"
             className="link-underline"
           >
             LinkedIn
           </a>
-          <a href={site.socials.github} target="_blank" rel="noreferrer" className="link-underline">
+          <a href={site.socials.github} target="_blank" rel="noreferrer" data-analytics="footer:github" className="link-underline">
             GitHub
           </a>
-          <a href={site.socials.email} className="link-underline">
+          <a href={site.socials.email} data-analytics="footer:email" className="link-underline">
             Email
           </a>
 
@@ -56,6 +58,7 @@ export function Footer() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="ml-2 grid h-9 w-9 place-items-center rounded-full border border-ink-200 text-ink-700 transition hover:border-sage-400 hover:text-sage-800"
             aria-label="Back to top"
+            data-analytics="footer:back-to-top"
           >
             <ArrowUp size={14} />
           </button>

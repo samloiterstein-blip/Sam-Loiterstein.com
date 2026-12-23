@@ -2,7 +2,11 @@ export type AnalyticsEventType =
   | "pageview"
   | "section_view"
   | "scroll_depth"
-  | "click";
+  | "click"
+  | "section_engagement"
+  | "page_engagement"
+  | "chat"
+  | "conversion";
 
 export type CollectSession = {
   id: string;
@@ -18,6 +22,11 @@ export type CollectSession = {
   region?: string | null;
   city?: string | null;
   sourceSlug?: string | null;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+  channel?: string | null;
+  channelSource?: string | null;
 };
 
 export type CollectEvent = {
