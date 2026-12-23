@@ -12,6 +12,8 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /llm.txt
+Allow: /.well-known/openapi.json
+Allow: /.well-known/agent.json
 
 User-agent: ChatGPT-User
 Allow: /

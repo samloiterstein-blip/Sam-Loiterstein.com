@@ -9,6 +9,7 @@ export type ContactPayload = {
   message?: unknown;
   intent?: unknown;
   company?: unknown;
+  fax?: unknown;
 };
 
 export type ContactResult =
@@ -132,7 +133,7 @@ function mailConfigured(): boolean {
 }
 
 export async function handleContactSubmission(body: ContactPayload): Promise<ContactResult> {
-  if (asString(body.company)) {
+  if (asString(body.fax)) {
     return { ok: true };
   }
 

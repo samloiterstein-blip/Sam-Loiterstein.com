@@ -5,6 +5,7 @@ import { rateLimit } from "express-rate-limit";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import contactRouter from "./routes/contact.js";
+import chatRouter from "./routes/chat.js";
 import substackRouter from "./routes/substack.js";
 import musicRouter from "./routes/music.js";
 import genreFeedRouter from "./routes/genreFeed.js";
@@ -45,6 +46,13 @@ const apiLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+const chatLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 20,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+});
+
 const analyticsLimiter = rateLimit({
   windowMs: 60_000,
   limit: 120,
@@ -60,6 +68,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/contact", contactRouter);
+app.use("/api/chat", chatLimiter, chatRouter);
 app.use("/api/substack-feed", substackRouter);
 app.use("/api/music", musicRouter);
 app.use("/api/demo/genre", genreFeedRouter);

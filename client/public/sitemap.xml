@@ -36,6 +36,26 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://sam-loiterstein.com/custom-software-for-growing-organizations.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sam-loiterstein.com/hubspot-crm-integrations.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sam-loiterstein.com/fractional-product-leadership.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sam-loiterstein.com/software-for-associations-and-nonprofits.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sam-loiterstein.com/llms.txt</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>

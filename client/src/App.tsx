@@ -9,6 +9,7 @@ import { Background } from "./components/Resume";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { SeoSchema } from "./components/SeoSchema";
+import { SiteChat } from "./components/SiteChat";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <SiteChat />
     </div>
   );
 }

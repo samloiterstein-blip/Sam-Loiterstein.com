@@ -20,7 +20,7 @@ const ContactSchema = z.object({
     .email(v.emailInvalid),
   message: z.string().trim().min(10, v.messageShort).max(5000, v.messageLong),
   intent: z.string().optional(),
-  company: z.string().max(0, v.spam).optional().or(z.literal("")),
+  fax: z.string().max(0, v.spam).optional().or(z.literal("")),
 });
 
 type ContactValues = z.infer<typeof ContactSchema>;
@@ -46,7 +46,7 @@ export function Contact() {
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(ContactSchema),
-    defaultValues: { name: "", email: "", message: "", intent: "", company: "" },
+    defaultValues: { name: "", email: "", message: "", intent: "", fax: "" },
     mode: "onTouched",
   });
 
@@ -167,6 +167,15 @@ export function Contact() {
           <div className="rounded-2xl border border-sage-200 bg-sage-50/60 p-5 text-sm leading-relaxed text-ink-700">
             <p className="font-medium text-ink-900">{contact.nextLabel}</p>
             <p className="mt-2">{contact.nextBody}</p>
+            <a
+              href={contact.bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-analytics="contact:booking"
+              className="mt-3 inline-flex text-sm font-medium text-sage-800 underline-offset-4 hover:underline"
+            >
+              {contact.bookingLabel}
+            </a>
           </div>
         </div>
 
@@ -183,15 +192,16 @@ export function Contact() {
             className="rr-block rounded-2xl border border-ink-100 bg-white p-6 shadow-soft sm:p-8"
           >
             <div aria-hidden className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
-              <label htmlFor="company" className="sr-only">
-                Company
+              <label htmlFor="fax" className="sr-only">
+                Fax
               </label>
               <input
-                id="company"
+                id="fax"
                 type="text"
                 tabIndex={-1}
                 autoComplete="off"
-                {...register("company")}
+                aria-hidden="true"
+                {...register("fax")}
               />
             </div>
 
@@ -313,6 +323,15 @@ function SuccessCard({ onReset }: { onReset: () => void }) {
       <div>
         <div className="font-display text-2xl text-ink-900 sm:text-3xl">{f.successHeading}</div>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-600">{f.successBody}</p>
+        <a
+          href={contact.bookingUrl}
+          target="_blank"
+          rel="noreferrer"
+          data-analytics="contact:booking-success"
+          className="mt-3 inline-flex text-sm font-medium text-sage-800 underline-offset-4 hover:underline"
+        >
+          {contact.bookingLabel}
+        </a>
       </div>
       <button
         type="button"

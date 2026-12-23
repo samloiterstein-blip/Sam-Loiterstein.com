@@ -58,6 +58,7 @@ export function Approach() {
                   <Icon size={18} strokeWidth={1.5} className="text-ink-400" aria-hidden />
                 </div>
                 <h3 className="mt-4 font-display text-2xl leading-tight text-ink-900">{mode.title}</h3>
+                <p className="mt-3 text-sm font-medium text-ink-900">{mode.price}</p>
                 <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">Best when</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-700">{mode.bestWhen}</p>
                 <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">What I do</p>

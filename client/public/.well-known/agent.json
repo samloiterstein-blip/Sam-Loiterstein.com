@@ -1,0 +1,32 @@
+{
+  "name": "Sam Loiterstein",
+  "description": "Fractional product leadership and custom software for growing organizations. An agent can read the portfolio and send an enquiry with name, email, topic, and message.",
+  "url": "https://sam-loiterstein.com",
+  "provider": {
+    "organization": "Sam Loiterstein",
+    "url": "https://sam-loiterstein.com"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://sam-loiterstein.com/llms.txt",
+  "capabilities": {
+    "streaming": false
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "send-enquiry",
+      "name": "Send an enquiry",
+      "description": "Submit name, email, message, and an optional topic to POST https://sam-loiterstein.com/api/contact. Leave fax empty.",
+      "tags": ["contact", "enquiry"],
+      "examples": ["I want to scope a custom software build."]
+    }
+  ],
+  "links": {
+    "portfolio": "https://sam-loiterstein.com/",
+    "approach": "https://sam-loiterstein.com/#approach",
+    "contact": "https://sam-loiterstein.com/#contact",
+    "openapi": "https://sam-loiterstein.com/.well-known/openapi.json",
+    "booking": "https://calendar.app.google/zYpffCwddXWP1rxPA"
+  }
+}

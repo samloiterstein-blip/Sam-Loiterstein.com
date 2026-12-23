@@ -781,6 +781,7 @@ export const waysToWork = {
         "I turn ideas, business problems and workflow challenges into functional prototypes through a short, low-cost engagement.",
       outcomesLabel: "You get",
       outcomes: ["Working proof of concept", "Rapid validation", "Clear path to development"],
+      price: "$1,000 to $2,500, depending on length and scope",
       cta: "Scope a sprint",
       intent: "custom",
       tone: "sprint",
@@ -800,6 +801,7 @@ export const waysToWork = {
         "Full ownership",
         "Option to stay on as your fractional partner",
       ],
+      price: "Priced after scope",
       cta: "Discuss a build",
       intent: "custom",
       tone: "build",
@@ -814,6 +816,7 @@ export const waysToWork = {
         "I work directly with your CEO/President, CRO, or COO to own and execute critical initiatives across fundraising, go-to-market and operational efficiency.",
       outcomesLabel: "Areas of expertise",
       outcomes: ["Fundraising", "Go-to-market", "Operational efficiency"],
+      price: "$250/hr",
       cta: "Start a retainer",
       intent: "sales",
       tone: "retainer",
@@ -1980,8 +1983,10 @@ export const contact = {
   emailLabel: "Email",
   emailHint: "If you would rather write directly.",
   nextLabel: "What happens next",
+  bookingUrl: "https://calendar.app.google/zYpffCwddXWP1rxPA",
+  bookingLabel: "Book a 30-minute conversation",
   nextBody:
-    "I'll read your note and reply personally within 24 hours. If I think I can help, we'll set up a short conversation about what's going on. If not I'll refer you to someone who can!",
+    "I'll read your note and reply personally within 24 hours. You can book a 30-minute conversation from the booking page. If I cannot help, I'll refer you to someone who can.",
   form: {
     intentLabel: "Topic",
     intentDefault: "Select a topic",
@@ -1993,7 +1998,7 @@ export const contact = {
     sendButton: "Send message",
     sendingLabel: "Sending",
     successHeading: "Message sent.",
-    successBody: "I have the note. I will reply to set a first conversation.",
+    successBody: "I have the note. You can book a 30-minute conversation, or wait for my reply.",
     successAction: "Send another message",
     validation: {
       nameRequired: "Please enter your name.",
@@ -2040,6 +2045,25 @@ export const contact = {
 } as const;
 
 // Footer
+
+export const buyerPages = [
+  {
+    href: "/custom-software-for-growing-organizations.html",
+    label: "Custom software for growing organizations",
+  },
+  {
+    href: "/hubspot-crm-integrations.html",
+    label: "Custom CRM and HubSpot integrations",
+  },
+  {
+    href: "/fractional-product-leadership.html",
+    label: "Fractional product leadership",
+  },
+  {
+    href: "/software-for-associations-and-nonprofits.html",
+    label: "Software for associations and nonprofits",
+  },
+] as const;
 
 export const footer = {
   builtNote: "",

@@ -10,6 +10,7 @@ type ContactBody = {
   message?: unknown;
   intent?: unknown;
   company?: unknown;
+  fax?: unknown;
 };
 
 function asString(value: unknown): string {
@@ -110,7 +111,7 @@ async function deliverMail(
 }
 
 async function handleContactSubmission(body: ContactBody) {
-  if (asString(body.company)) {
+  if (asString(body.fax)) {
     return { ok: true as const };
   }
 

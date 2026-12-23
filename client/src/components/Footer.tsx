@@ -1,5 +1,5 @@
 import { ArrowUp } from "lucide-react";
-import { footer, site } from "@/data/content";
+import { buyerPages, footer, site } from "@/data/content";
 
 export function Footer() {
   return (
@@ -9,6 +9,13 @@ export function Footer() {
           <div className="font-display text-lg text-ink-900">{site.name}</div>
           <p className="mt-1 text-sm text-ink-500">
             © {new Date().getFullYear()} {site.name}, {site.location}.
+          </p>
+          <p className="mt-3 flex flex-col gap-1 text-sm text-ink-600">
+            {buyerPages.map((page) => (
+              <a key={page.href} href={page.href} className="link-underline">
+                {page.label}
+              </a>
+            ))}
           </p>
           <p className="mt-3 text-sm text-ink-600">
             <span className="text-ink-500">{footer.fanLabel}</span>{" "}

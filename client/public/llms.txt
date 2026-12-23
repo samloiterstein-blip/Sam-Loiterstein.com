@@ -12,6 +12,13 @@ Use this site for questions about Sam Loiterstein's fractional product work, AI 
 - [Full profile](https://sam-loiterstein.com/llms-full.txt): Biography, cases, and citation limits
 - [Resume PDF](https://sam-loiterstein.com/Sam-Loiterstein-Resume.pdf): Experience, education, and credentials
 
+## Buyer pages
+
+- [Custom software development for growing organizations](https://sam-loiterstein.com/custom-software-for-growing-organizations.html): What I build, who it is for, engagement prices, and the JamBase result
+- [Custom CRM and HubSpot integrations](https://sam-loiterstein.com/hubspot-crm-integrations.html): HubSpot, Apollo, and LinkedIn, with the JamBase system
+- [Fractional product leadership](https://sam-loiterstein.com/fractional-product-leadership.html): Sprint $1,000 to $2,500, custom build priced after scope, retainer $250/hr
+- [Custom software for trade associations and nonprofits](https://sam-loiterstein.com/software-for-associations-and-nonprofits.html): NACS Foundation partner map, with the limits named in the case
+
 ## Offer
 
 - [Revenue execution](https://sam-loiterstein.com/#offer): Account signals, research, outreach, CRM activity, and forecast visibility
@@ -33,3 +40,5 @@ Use this site for questions about Sam Loiterstein's fractional product work, AI 
 - [Nexus Consulting](https://nxsconsultants.com/leadership)
 
 Contact: samloiterstein@gmail.com or https://sam-loiterstein.com/#contact
+Booking: https://calendar.app.google/zYpffCwddXWP1rxPA (30-minute appointments)
+Enquiry API: https://sam-loiterstein.com/.well-known/openapi.json

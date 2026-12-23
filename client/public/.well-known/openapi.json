@@ -1,0 +1,78 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sam Loiterstein enquiry",
+    "version": "1.0.0",
+    "description": "Send a project enquiry to Sam Loiterstein. Required fields are name, email, and message. Topic is optional. Leave fax empty. A filled fax field is treated as spam and the message is not delivered."
+  },
+  "servers": [{ "url": "https://sam-loiterstein.com" }],
+  "paths": {
+    "/api/contact": {
+      "post": {
+        "operationId": "sendEnquiry",
+        "summary": "Send a project enquiry",
+        "description": "Posts the same enquiry the contact form sends. Name, email, and message are required. Intent may be a topic label. Fax must be omitted or empty.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Enquiry" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The enquiry was accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "A required field is missing or the email is invalid." }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Enquiry": {
+        "type": "object",
+        "required": ["name", "email", "message"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2 },
+          "email": { "type": "string", "format": "email" },
+          "message": { "type": "string", "minLength": 10, "maxLength": 5000 },
+          "intent": {
+            "type": "string",
+            "description": "Topic, for example I have an idea for a custom tool."
+          },
+          "fax": {
+            "type": "string",
+            "description": "Spam trap. Leave this empty.",
+            "maxLength": 0
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "Portfolio, engagements, and contact form",
+    "url": "https://sam-loiterstein.com/#approach"
+  },
+  "x-links": {
+    "portfolio": "https://sam-loiterstein.com/",
+    "engagements": "https://sam-loiterstein.com/#approach",
+    "contact": "https://sam-loiterstein.com/#contact",
+    "booking": "https://calendar.app.google/zYpffCwddXWP1rxPA",
+    "customSoftware": "https://sam-loiterstein.com/custom-software-for-growing-organizations.html",
+    "hubspot": "https://sam-loiterstein.com/hubspot-crm-integrations.html",
+    "fractional": "https://sam-loiterstein.com/fractional-product-leadership.html",
+    "associations": "https://sam-loiterstein.com/software-for-associations-and-nonprofits.html"
+  }
+}
