@@ -28,9 +28,10 @@ export function Hero() {
             <RotatingText texts={hero.rotatingTitles} />
           </p>
 
-          <h1 className="mt-5 max-w-2xl text-lg font-normal leading-relaxed text-ink-700">
-            {hero.headline} <em className="font-display italic text-ink-900">{hero.headlineEmphasis}</em>
+          <h1 className="mt-5 max-w-3xl font-display text-2xl font-medium leading-snug tracking-tightish text-ink-900 sm:text-3xl">
+            {hero.headline}
           </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-700 sm:text-lg">{hero.support}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a

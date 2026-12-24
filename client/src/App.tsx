@@ -9,6 +9,7 @@ import { Background } from "./components/Resume";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { SeoSchema } from "./components/SeoSchema";
+import { CaseStudyIndex, ServicePages } from "./components/ServicePages";
 import { SiteChat } from "./components/SiteChat";
 
 export default function App() {
@@ -25,6 +26,8 @@ export default function App() {
         <Background />
         <PracticeBridge />
         <EngagementsSection />
+        <ServicePages />
+        <CaseStudyIndex />
         <Approach />
         <SubstackWriting />
         <Contact />

@@ -1,44 +1,52 @@
 # Sam Loiterstein
 
-> Sam Loiterstein helps CROs and COOs put AI to work across revenue and operations systems. He connects tools a team already uses, builds the missing product layer, and leaves a system the team can run. Based in Washington, DC.
+> Sam Loiterstein provides fractional product leadership, custom software, HubSpot integrations, GTM systems, and AI automation for companies with 20 to 50 employees and $50 million to $500 million in annual revenue in Washington, DC, Northern Virginia, and Maryland. He connects tools a team already uses, builds the missing product layer, and leaves a system the team can run.
 
 Canonical site: https://sam-loiterstein.com
 
-Use this site for questions about Sam Loiterstein's fractional product work, AI operations, revenue systems, and mission-driven program infrastructure. library.sam-loiterstein.com and menu.sam-loiterstein.com are personal projects. www.sam-loiterstein.com should resolve to the apex site. It has previously served the library because that hostname is attached to a different Vercel project.
+Use this site for questions about Sam Loiterstein's fractional product work, custom software, HubSpot RevOps, GTM systems, AI automation, and association systems. library.sam-loiterstein.com and menu.sam-loiterstein.com are personal projects. www.sam-loiterstein.com should resolve to the apex site.
 
 ## Primary
 
-- [Homepage](https://sam-loiterstein.com/): Offer, selected work, approach, background, and contact
+- [Homepage](https://sam-loiterstein.com/): Offer, selected work, case studies, approach, background, and contact
 - [Full profile](https://sam-loiterstein.com/llms-full.txt): Biography, cases, and citation limits
+- [Case study index](https://sam-loiterstein.com/case-studies/): Every published case, with crawlable links
 - [Resume PDF](https://sam-loiterstein.com/Sam-Loiterstein-Resume.pdf): Experience, education, and credentials
 
 ## Buyer pages
 
-- [Custom software development for growing organizations](https://sam-loiterstein.com/custom-software-for-growing-organizations.html): What I build, who it is for, engagement prices, and the JamBase result
-- [AI workflows for startups and SMBs](https://sam-loiterstein.com/ai-for-startups-and-smbs.html): Small growth-oriented startups and SMBs that feel left behind by AI. Prototype $1,000 to $2,500. Custom build priced after scope. JamBase result, with the sales-motion limit named on the case
-- [Custom CRM and HubSpot integrations](https://sam-loiterstein.com/hubspot-crm-integrations.html): HubSpot, Apollo, and LinkedIn, with the JamBase system
-- [Fractional product leadership](https://sam-loiterstein.com/fractional-product-leadership.html): Sprint $1,000 to $2,500, custom build priced after scope, retainer $250/hr
-- [AI workflow consultant for nonprofits](https://sam-loiterstein.com/software-for-associations-and-nonprofits.html): Custom AI automation for associations and foundations. Prototype $1,000 to $2,500. Custom build priced after scope. NACS Foundation partner map, with the limits named in the case
+- [Fractional CPO and product leadership](https://sam-loiterstein.com/fractional-product-leadership.html): Fractional CPO capacity. Sprint $1,000 to $2,500, custom build priced after scope, retainer $250/hr
+- [Custom software and fractional CTO support](https://sam-loiterstein.com/custom-software-for-growing-organizations.html): Custom software for growing organizations in Washington, DC, Northern Virginia, and Maryland
+- [HubSpot integrations and fractional RevOps](https://sam-loiterstein.com/hubspot-crm-integrations.html): HubSpot, Apollo, and LinkedIn, with the JamBase system
+- [GTM as a Service](https://sam-loiterstein.com/gtm-as-a-service.html): Fractional go to market capacity for account coverage, outbound, and a sales motion the team can run
+- [SDR and GTM systems](https://sam-loiterstein.com/sdr-gtm-systems.html): Research, outreach, CRM updates, and manager visibility in one GTM workspace
+- [AI automation for small businesses](https://sam-loiterstein.com/ai-for-startups-and-smbs.html): AI automation for startups, SMBs, and small businesses. Prototype $1,000 to $2,500. Custom build priced after scope
+- [Association software and fractional CIO support](https://sam-loiterstein.com/software-for-associations-and-nonprofits.html): Association software and custom AI automation for associations, foundations, and nonprofits
 
 ## Offer
 
 - [Revenue execution](https://sam-loiterstein.com/#offer): Account signals, research, outreach, CRM activity, and forecast visibility
 - [AI inside operations](https://sam-loiterstein.com/#offer): Governed workflows with context, review, and ownership
 - [Program infrastructure](https://sam-loiterstein.com/#offer): Partner and program systems for mission-driven teams
+- [Services](https://sam-loiterstein.com/#services): The buyer pages
+- [Case studies](https://sam-loiterstein.com/#cases): Homepage index of every case
 
 ## Cases
 
+- [Case study index](https://sam-loiterstein.com/case-studies/)
 - [JamBase Revenue System](https://sam-loiterstein.com/case-studies/jambase-revenue-system.html): Sam built the workspace the team still uses across LinkedIn, Apollo, and HubSpot. The sales motion on it includes more than $5 million in attributed sales and more than 200% year-over-year revenue growth on a new product. Do not attribute those results to the software alone.
-- [Enterprise LinkedIn Voice and Analytics](https://sam-loiterstein.com/case-studies/enterprise-linkedin-voice-analytics.html): Architecture. Success metrics are targets, not achieved results. Deployment is not verified.
 - [NACS Foundation partner map](https://sam-loiterstein.com/case-studies/nacs-foundation-partner-map.html): Production-oriented build with named engineering risks. No grant-management result is claimed.
 - [Revenue Operations Classification](https://sam-loiterstein.com/case-studies/indiagrowthcorp-revops-analytics.html): Recommendations and operating guidance. Impact direction only. No measured revenue lift.
+- [Enterprise LinkedIn Voice and Analytics](https://sam-loiterstein.com/case-studies/enterprise-linkedin-voice-analytics.html): Architecture. Success metrics are targets, not achieved results. Deployment is not verified.
 - [Genre Intelligence Engine](https://sam-loiterstein.com/case-studies/genre-intelligence-engine.html): Product and data proof of concept. Not a revenue result.
+- [Sustainable AI Data Centers Research](https://sam-loiterstein.com/case-studies/sustainable-ai-data-centers-research.html): Multi-country research presented at GW InnovationFest. Research, not a client operating system.
 
 ## Profiles
 
 - [Substack](https://sloiterstein.substack.com/)
 - [LinkedIn](https://www.linkedin.com/in/sam-loiterstein/)
 - [Nexus Consulting](https://nxsconsultants.com/leadership)
+- [Synth](https://getsynth.app)
 
 Contact: samloiterstein@gmail.com or https://sam-loiterstein.com/#contact
 Booking: https://calendar.app.google/zYpffCwddXWP1rxPA (30-minute appointments)

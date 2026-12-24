@@ -59,21 +59,29 @@ export function SeoSchema() {
       {
         "@type": "ProfessionalService",
         "@id": `${SITE_ORIGIN}/#services`,
-        name: "Sam Loiterstein: fractional product and AI systems",
+        name: "Sam Loiterstein: fractional product leadership, custom software, HubSpot RevOps, and GTM systems",
         url: SITE_ORIGIN,
         description:
-          "Fractional product work for CROs and COOs: revenue execution systems, AI inside governed workflows, and program infrastructure for mission-driven teams.",
+          "Fractional product leadership, custom software, HubSpot integrations, GTM systems, AI automation, and association systems for companies with 20 to 50 employees and $50 million to $500 million in annual revenue in Washington, DC, Northern Virginia, and Maryland.",
         provider: { "@id": `${SITE_ORIGIN}/#person` },
-        areaServed: "US",
+        areaServed: [
+          { "@type": "City", name: "Washington, DC" },
+          { "@type": "AdministrativeArea", name: "Northern Virginia" },
+          { "@type": "State", name: "Maryland" },
+        ],
         serviceType: [
           "Fractional product leadership",
-          "AI operations",
+          "Fractional CPO",
+          "Fractional CTO",
+          "Fractional CIO",
+          "Custom software",
+          "HubSpot integrations",
           "Revenue operations",
-          "GTM systems",
+          "GTM as a Service",
+          "SDR and GTM systems",
+          "AI automation",
+          "Association software",
           "Nonprofit technology",
-          "Startup software",
-          "SMB AI workflows",
-          "Custom internal tools",
         ],
         makesOffer: [
           {

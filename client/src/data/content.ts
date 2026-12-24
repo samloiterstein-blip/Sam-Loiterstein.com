@@ -11,9 +11,9 @@ import { Layers, LineChart, Shield, Users } from "lucide-react";
 export const site = {
   name: "Sam Loiterstein",
   initials: "SL",
-  tagline: "Fractional product and AI systems for revenue and operations.",
+  tagline: "Fractional product leadership, custom software, HubSpot RevOps, GTM systems, and AI automation.",
   description:
-    "I help CROs and COOs connect the tools they already use, build the missing product layer, and put AI into workflows their teams can run.",
+    "Fractional product lead in Washington, DC. I build custom software, HubSpot and RevOps systems, GTM systems, and AI automation for companies with 20 to 50 employees and $50 million to $500 million in annual revenue, across DC, Northern Virginia, and Maryland.",
   email: "samloiterstein@gmail.com",
   location: "Washington, DC",
   resumeUrl: "/Sam-Loiterstein-Resume.pdf",
@@ -61,7 +61,7 @@ export const sectionCtas = {
 // Hero
 
 export const hero = {
-  eyebrow: "Fractional product leadership. Washington, DC.",
+  eyebrow: "Washington, DC, Northern Virginia, and Maryland.",
   primaryCta: "Discuss a project",
   primaryIntent: "custom",
   secondaryCta: "See my work",
@@ -73,8 +73,9 @@ export const hero = {
     "AI Workflows.",
     "Community Builder.",
   ],
-  headline: "I help companies left behind by AI",
-  headlineEmphasis: "get ahead",
+  headline: "Fractional product leadership, custom software, HubSpot RevOps, GTM systems, and AI automation",
+  support:
+    "I help CROs, COOs, and operators who need fractional CPO, CTO, or CIO capacity. The work is for companies with 20 to 50 employees and $50 million to $500 million in annual revenue. Based in Washington, DC, and available across Northern Virginia and Maryland.",
   booking: "Now booking fractional partners for 2027.",
   portraitSrc: "/images/hero-portrait.png",
   portraitAlt: "Sam Loiterstein",
@@ -2048,24 +2049,72 @@ export const contact = {
 
 export const buyerPages = [
   {
-    href: "/custom-software-for-growing-organizations.html",
-    label: "Custom software for growing organizations",
+    href: "/fractional-product-leadership.html",
+    label: "Fractional CPO and product leadership",
+    summary: "Product direction and a system the team can run, for companies hiring fractional CPO capacity.",
   },
   {
-    href: "/ai-for-startups-and-smbs.html",
-    label: "AI workflows for startups and SMBs",
+    href: "/custom-software-for-growing-organizations.html",
+    label: "Custom software and fractional CTO support",
+    summary: "Custom software for growing organizations that need the build done and fractional CTO capacity.",
   },
   {
     href: "/hubspot-crm-integrations.html",
-    label: "Custom CRM and HubSpot integrations",
+    label: "HubSpot integrations and fractional RevOps",
+    summary: "HubSpot, Apollo, and LinkedIn connected into one sales motion, with RevOps reporting managers can use.",
   },
   {
-    href: "/fractional-product-leadership.html",
-    label: "Fractional product leadership",
+    href: "/gtm-as-a-service.html",
+    label: "GTM as a Service",
+    summary: "Fractional go to market capacity for account coverage, outbound, and a sales motion the team can run.",
+  },
+  {
+    href: "/sdr-gtm-systems.html",
+    label: "SDR and GTM systems",
+    summary: "Research, outreach, CRM updates, and manager visibility in one GTM workspace.",
+  },
+  {
+    href: "/ai-for-startups-and-smbs.html",
+    label: "AI automation for small businesses",
+    summary: "AI automation for startups, SMBs, and small businesses whose workflows have outgrown spreadsheets.",
   },
   {
     href: "/software-for-associations-and-nonprofits.html",
-    label: "AI workflow consultant for nonprofits",
+    label: "Association software and fractional CIO support",
+    summary: "Association software, nonprofit program systems, and fractional CIO capacity for mission-driven teams.",
+  },
+] as const;
+
+export const caseStudies = [
+  {
+    href: "/case-studies/jambase-revenue-system.html",
+    label: "JamBase Revenue System",
+    summary: "Shipped HubSpot, Apollo, and LinkedIn workspace. Sales motion includes more than $5 million in attributed sales.",
+  },
+  {
+    href: "/case-studies/nacs-foundation-partner-map.html",
+    label: "NACS Foundation partner map",
+    summary: "Partner data ingest, geocoding, searchable map, and media kits. Public map is still live.",
+  },
+  {
+    href: "/case-studies/indiagrowthcorp-revops-analytics.html",
+    label: "IndiaGrowthCorp RevOps classification",
+    summary: "Pipeline classification, scoring recommendations, and operating guidance for managers.",
+  },
+  {
+    href: "/case-studies/enterprise-linkedin-voice-analytics.html",
+    label: "Enterprise LinkedIn voice and analytics",
+    summary: "Architecture for AI-assisted publishing with voice controls, approvals, and analytics.",
+  },
+  {
+    href: "/case-studies/genre-intelligence-engine.html",
+    label: "Genre Intelligence Engine",
+    summary: "Taxonomies, embeddings, and an inspectable feed for live music discovery.",
+  },
+  {
+    href: "/case-studies/sustainable-ai-data-centers-research.html",
+    label: "Sustainable AI data centers research",
+    summary: "Multi-country study of AI data center compliance, emissions, and energy demand.",
   },
 ] as const;
 

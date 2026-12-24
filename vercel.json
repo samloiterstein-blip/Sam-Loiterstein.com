@@ -9,6 +9,11 @@
       "permanent": true
     },
     {
+      "source": "/case-studies",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [{ "type": "host", "value": "www.sam-loiterstein.com" }],
       "destination": "https://sam-loiterstein.com/",
@@ -22,7 +27,8 @@
     }
   ],
   "rewrites": [
-    { "source": "/go/:slug", "destination": "/api/go/:slug" }
+    { "source": "/go/:slug", "destination": "/api/go/:slug" },
+    { "source": "/case-studies/", "destination": "/case-studies/index.html" }
   ],
   "headers": [
     {

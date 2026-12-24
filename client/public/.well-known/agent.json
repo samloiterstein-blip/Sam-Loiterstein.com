@@ -1,6 +1,6 @@
 {
   "name": "Sam Loiterstein",
-  "description": "Fractional product leadership and custom software for growing organizations. An agent can read the portfolio and send an enquiry with name, email, topic, and message.",
+  "description": "Fractional product leadership, custom software, HubSpot RevOps, GTM systems, and AI automation in Washington, DC, Northern Virginia, and Maryland. An agent can read the portfolio and send an enquiry with name, email, topic, and message.",
   "url": "https://sam-loiterstein.com",
   "provider": {
     "organization": "Sam Loiterstein",
@@ -24,6 +24,8 @@
   ],
   "links": {
     "portfolio": "https://sam-loiterstein.com/",
+    "services": "https://sam-loiterstein.com/#services",
+    "caseStudies": "https://sam-loiterstein.com/case-studies/",
     "approach": "https://sam-loiterstein.com/#approach",
     "contact": "https://sam-loiterstein.com/#contact",
     "openapi": "https://sam-loiterstein.com/.well-known/openapi.json",

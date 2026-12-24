@@ -18,6 +18,11 @@ export function Footer() {
             ))}
           </p>
           <p className="mt-3 text-sm text-ink-600">
+            <a href="/case-studies/" data-analytics="footer:case-studies" className="link-underline">
+              Case studies
+            </a>
+          </p>
+          <p className="mt-3 text-sm text-ink-600">
             <span className="text-ink-500">{footer.fanLabel}</span>{" "}
             {footer.fanLinks.map((link, i) => (
               <span key={link.href}>

@@ -3,6 +3,8 @@ export const SECTION_LABELS: Record<string, string> = {
   background: "About",
   "practice-bridge": "Past Work intro",
   offer: "Past Work",
+  services: "Services",
+  cases: "Case studies",
   approach: "Engagements",
   press: "Press",
   contact: "Contact",
@@ -21,11 +23,15 @@ export const PAGE_LABELS: Record<string, string> = {
   "/case-studies/genre-intelligence-engine.html": "Genre Intelligence Engine",
   "/case-studies/sustainable-ai-data-centers-research.html": "Sustainable AI data centers",
   "/case-studies/sdr-automation-application.html": "SDR automation application",
-  "/custom-software-for-growing-organizations.html": "Custom software for growing organizations",
-  "/ai-for-startups-and-smbs.html": "AI workflows for startups and SMBs",
-  "/hubspot-crm-integrations.html": "HubSpot CRM integrations",
-  "/fractional-product-leadership.html": "Fractional product leadership",
-  "/software-for-associations-and-nonprofits.html": "Software for associations and nonprofits",
+  "/case-studies/": "Case study index",
+  "/case-studies": "Case study index",
+  "/custom-software-for-growing-organizations.html": "Custom software and fractional CTO support",
+  "/ai-for-startups-and-smbs.html": "AI automation for small businesses",
+  "/hubspot-crm-integrations.html": "HubSpot integrations and fractional RevOps",
+  "/gtm-as-a-service.html": "GTM as a Service",
+  "/sdr-gtm-systems.html": "SDR and GTM systems",
+  "/fractional-product-leadership.html": "Fractional CPO and product leadership",
+  "/software-for-associations-and-nonprofits.html": "Association software and fractional CIO support",
   "/llms.txt": "llms.txt",
   "/llms-full.txt": "llms-full.txt",
   "/llm.txt": "llm.txt",
@@ -49,6 +55,8 @@ export function labelClick(name: string) {
     .replace(/^chat:/, "Chat · ")
     .replace(/^work:/, "Work · ")
     .replace(/^case:/, "Case · ")
+    .replace(/^cases:/, "Cases · ")
+    .replace(/^service:/, "Service · ")
     .replace(/^writing:/, "Writing · ")
     .replace(/^press:/, "Press · ")
     .replace(/^offer:/, "Past Work · ")
@@ -78,6 +86,8 @@ export const SECTION_ORDER = [
   "background",
   "practice-bridge",
   "offer",
+  "services",
+  "cases",
   "approach",
   "press",
   "contact",
@@ -86,7 +96,7 @@ export const SECTION_ORDER = [
 export function clickGroup(name: string) {
   if (name.startsWith("nav")) return "Nav";
   if (name.startsWith("cta:hero")) return "Hero";
-  if (name.startsWith("offer:") || name.startsWith("case:") || name.startsWith("work:") || name.startsWith("cta:work") || name.startsWith("cta:offer")) return "Past Work";
+  if (name.startsWith("offer:") || name.startsWith("case:") || name.startsWith("cases:") || name.startsWith("service:") || name.startsWith("work:") || name.startsWith("cta:work") || name.startsWith("cta:offer")) return "Past Work";
   if (name.startsWith("cta:engagement") || name.startsWith("approach:") || name.startsWith("cta:approach")) return "Engagements";
   if (name.startsWith("writing:") || name.startsWith("press:") || name.startsWith("cta:writing")) return "Press";
   if (name.startsWith("contact:") || name.startsWith("form:") || name.startsWith("cta:contact")) return "Contact";

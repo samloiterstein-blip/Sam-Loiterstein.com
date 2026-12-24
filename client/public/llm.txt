@@ -2,7 +2,7 @@
 
 > Alias of `/llms.txt`. Prefer https://sam-loiterstein.com/llms.txt as the canonical GEO index.
 
-Sam Loiterstein builds AI-powered workflows and GTM as a Service for community-facing companies in Washington, DC.
+Sam Loiterstein provides fractional product leadership, custom software, HubSpot integrations, GTM systems, and AI automation for companies with 20 to 50 employees and $50 million to $500 million in annual revenue in Washington, DC, Northern Virginia, and Maryland.
 
 - [Canonical llms.txt](https://sam-loiterstein.com/llms.txt): Curated index for AI agents
 - [Full profile](https://sam-loiterstein.com/llms-full.txt): Complete citation-ready dossier

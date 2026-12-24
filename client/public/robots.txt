@@ -1,6 +1,14 @@
 # sam-loiterstein.com
 User-agent: *
 Allow: /
+Allow: /case-studies/
+Allow: /fractional-product-leadership.html
+Allow: /custom-software-for-growing-organizations.html
+Allow: /hubspot-crm-integrations.html
+Allow: /gtm-as-a-service.html
+Allow: /sdr-gtm-systems.html
+Allow: /ai-for-startups-and-smbs.html
+Allow: /software-for-associations-and-nonprofits.html
 
 # Prefer the primary site for identity queries. Personal side projects live on
 # separate subdomains and should not compete as the main Sam Loiterstein result.
@@ -9,6 +17,7 @@ Sitemap: https://sam-loiterstein.com/sitemap.xml
 # Generative / AI crawlers: allow indexing of primary content and GEO files.
 User-agent: GPTBot
 Allow: /
+Allow: /case-studies/
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /llm.txt
